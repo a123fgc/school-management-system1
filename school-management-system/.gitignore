@@ -1,0 +1,114 @@
+# ============================================
+# School Management System - .gitignore
+# ============================================
+
+# ----------------------------
+# Environment Variables (SECRET - kabhi upload mat karo!)
+# ----------------------------
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+*.env
+
+# ----------------------------
+# Node Modules (bahut bari folder, upload nahi karni)
+# ----------------------------
+node_modules/
+**/node_modules/
+
+# ----------------------------
+# Build / Dist Output (generated files)
+# ----------------------------
+dist/
+dist-ssr/
+build/
+**/dist/
+**/build/
+
+# ----------------------------
+# Logs
+# ----------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ----------------------------
+# Package Lock (optional - apni team ke sath decide karo)
+# ----------------------------
+# package-lock.json
+# yarn.lock
+
+# ----------------------------
+# OS Generated Files
+# ----------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ----------------------------
+# Editor / IDE Files
+# ----------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+
+# ----------------------------
+# Uploads / User-uploaded files
+# ----------------------------
+uploads/
+public/uploads/
+**/uploads/
+
+# ----------------------------
+# Database Files (agar local SQLite ya koi aur use ho raha ho)
+# ----------------------------
+*.sqlite
+*.sqlite3
+*.db
+
+# ----------------------------
+# Cache
+# ----------------------------
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# ----------------------------
+# Temporary Files
+# ----------------------------
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# ----------------------------
+# Testing Coverage
+# ----------------------------
+coverage/
+.nyc_output/
+
+# ----------------------------
+# Misc
+# ----------------------------
+*.local
+check_db.js
