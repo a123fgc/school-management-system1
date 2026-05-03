@@ -6,7 +6,9 @@ import {
   LayoutDashboard, Settings, HelpCircle, ChevronRight
 } from 'lucide-react';
 
-const Sidebar = ({ role, isOpen, setIsOpen }) => { 
+function Sidebar({ role, isOpen, setIsOpen, user }) { 
+  // Ensure user always exists
+  const safeUser = user || {};
   
   const commonMenus = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/' },
@@ -124,8 +126,8 @@ const Sidebar = ({ role, isOpen, setIsOpen }) => {
           >
             <div className="relative">
               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm shadow-inner overflow-hidden">
-                {user?.profile_image ? (
-                  <img src={user.profile_image} alt="User" className="w-full h-full object-cover" />
+                {safeUser?.profile_image ? (
+                  <img src={safeUser.profile_image} alt="User" className="w-full h-full object-cover" />
                 ) : (
                   role ? role[0].toUpperCase() : '?'
                 )}
@@ -133,7 +135,7 @@ const Sidebar = ({ role, isOpen, setIsOpen }) => {
               <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-slate-900 rounded-full" />
             </div>
             <div className="flex-1 overflow-hidden">
-              <p className="text-sm font-semibold text-white truncate capitalize">{user?.name || role}</p>
+              <p className="text-sm font-semibold text-white truncate capitalize">{safeUser?.name || role}</p>
               <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">Active Session</p>
             </div>
             <Settings size={16} className="text-slate-600 group-hover:text-slate-400 transition-colors" />
@@ -142,6 +144,6 @@ const Sidebar = ({ role, isOpen, setIsOpen }) => {
       </div>
     </>
   );
-};
+}
 
 export default Sidebar;

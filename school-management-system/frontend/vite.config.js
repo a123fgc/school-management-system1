@@ -16,5 +16,8 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.js'
+  },
+  server: {
+    proxy: { '/api': 'http://localhost:5000' } // adjust backend port
   }
 });
