@@ -1,8 +1,7 @@
 const axios = require('axios');
 
-const OPENROUTER_URL = 'https://api.openrouter.ai/v1/chat/completions';
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
-// Simple school-related responses (fallback when API unreachable)
 const schoolFallbackResponses = {
   'homework': 'You can submit homework through the Homework section. Check your assigned tasks there.',
   'attendance': 'Your attendance is tracked in the Attendance section. Ask your teacher for details.',
@@ -38,7 +37,9 @@ Be polite, helpful, and concise in Urdu or English.`;
     const resp = await axios.post(OPENROUTER_URL, payload, {
       headers: {
         'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'http://localhost:3000',   // ✅ ADD
+        'X-Title': 'School Management System'      // ✅ ADD
       },
       timeout: 15000
     });
@@ -50,7 +51,7 @@ Be polite, helpful, and concise in Urdu or English.`;
     throw new Error('No response from OpenRouter');
   } catch (err) {
     console.error('OpenRouter API unreachable:', err.message);
-    throw err; // Let caller handle fallback
+    throw err;
   }
 }
 
@@ -71,12 +72,10 @@ exports.handleChat = async (req, res) => {
     }
 
     try {
-      // Try live API
       const reply = await queryOpenRouter(message, apiKey);
       return res.json({ reply });
     } catch (apiErr) {
       console.error('Live API failed, using fallback:', apiErr.message);
-      // Fallback: use pre-defined school responses
       const fallbackReply = getFallbackResponse(message);
       return res.json({ reply: fallbackReply });
     }
